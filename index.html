@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Napló — The Diary of Judit Ornstein, Budapest 1944</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Caveat:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#e7dac0;
+    --paper-2:#ddcaa9;
+    --paper-edge:#cbb68f;
+    --ink:#3a2a1e;
+    --ink-soft:#5a4632;
+    --oxblood:#6e2a2a;
+    --maroon:#34161c;
+    --maroon-2:#48202a;
+    --gilt:#a8842c;
+    --pencil:#6c6a60;
+    --carmine:#8e2e33;
+    --rule:rgba(58,42,30,.16);
+    --shadow:rgba(28,16,10,.35);
+    --display:"Cormorant Garamond",Georgia,serif;
+    --body:"Spectral",Georgia,serif;
+    --hand:"Caveat",ui-rounded,cursive;
+    --label:"Inter",system-ui,sans-serif;
+    --leaf-max:1180px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{animation:none !important; transition:none !important}
+  }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #5a2730 0%, var(--maroon) 55%, #240e12 100%);
+    color:var(--ink);
+    font-family:var(--body);
+    font-weight:400;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+
+  /* ===================== COVER ===================== */
+  #cover{
+    position:fixed; inset:0; z-index:60;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(130% 100% at 50% 0%, #5a2730 0%, #2c1116 60%, #1b0a0d 100%);
+    transition:opacity .9s ease, visibility .9s ease;
+    padding:24px;
+  }
+  #cover.lifted{opacity:0; visibility:hidden; pointer-events:none}
+
+  .book{
+    width:min(420px,86vw);
+    aspect-ratio:3/4.1;
+    border-radius:5px 14px 14px 5px;
+    background:
+      linear-gradient(90deg,#2a0f15 0 16px, rgba(0,0,0,.18) 16px 22px, var(--maroon-2) 22px 100%);
+    box-shadow:
+      0 40px 80px -24px rgba(0,0,0,.7),
+      inset 0 0 0 2px rgba(168,132,44,.22),
+      inset 0 0 60px rgba(0,0,0,.45);
+    position:relative;
+    padding:54px 40px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    overflow:hidden;
+  }
+  .book::before{ /* worn cloth texture */
+    content:""; position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(46deg, rgba(255,255,255,.018) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-46deg, rgba(0,0,0,.05) 0 2px, transparent 2px 6px);
+    mix-blend-mode:overlay; pointer-events:none;
+  }
+  .book .frame{
+    position:absolute; inset:20px 20px 20px 34px;
+    border:1px solid rgba(168,132,44,.4);
+    border-radius:3px;
+  }
+  .crest{
+    font-family:var(--label); font-size:11px; letter-spacing:.42em;
+    text-transform:uppercase; color:var(--gilt); text-align:center;
+  }
+  .book .title{
+    text-align:center; color:#ecd9b4;
+  }
+  .book .naplo{
+    font-family:var(--display); font-style:italic; font-weight:500;
+    font-size:clamp(48px,15vw,78px); line-height:.9; color:var(--gilt);
+    letter-spacing:.01em; text-shadow:0 1px 0 rgba(0,0,0,.5);
+  }
+  .book .sub{
+    font-family:var(--display); font-size:clamp(19px,5vw,24px);
+    color:#e8d6b2; margin-top:14px; font-weight:500; letter-spacing:.02em;
+  }
+  .book .place{
+    font-family:var(--label); font-size:11px; letter-spacing:.34em;
+    text-transform:uppercase; color:#caa86a; margin-top:10px;
+  }
+  .ribbon-cover{
+    position:absolute; top:-2px; right:54px; width:26px; height:120px;
+    background:linear-gradient(180deg,var(--carmine),#5e1d22);
+    box-shadow:0 6px 10px rgba(0,0,0,.4);
+  }
+  .ribbon-cover::after{
+    content:""; position:absolute; bottom:-13px; left:0; right:0;
+    border-top:13px solid #5e1d22;
+    border-left:13px solid transparent; border-right:13px solid transparent;
+  }
+  .open-btn{
+    align-self:center; margin-top:6px;
+    background:transparent; color:#1c0a0d;
+    border:none; cursor:pointer;
+    font-family:var(--label); font-size:12px; letter-spacing:.26em;
+    text-transform:uppercase; font-weight:600;
+    padding:13px 26px; border-radius:2px;
+    background:linear-gradient(180deg,#d8b86a,#b8902f);
+    box-shadow:0 6px 16px -6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .open-btn:hover{transform:translateY(-2px); box-shadow:0 12px 22px -8px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.5)}
+  .open-btn:focus-visible{outline:3px solid #ecd9b4; outline-offset:3px}
+  .cover-foot{
+    font-family:var(--body); font-style:italic; color:#c9a877;
+    font-size:13.5px; text-align:center; line-height:1.5;
+  }
+
+  /* ===================== SHELL ===================== */
+  #shell{opacity:0; transition:opacity 1s ease .15s}
+  #shell.shown{opacity:1}
+
+  header.masthead{
+    position:sticky; top:0; z-index:40;
+    background:linear-gradient(180deg,#2c1116, #34161c);
+    border-bottom:1px solid rgba(168,132,44,.3);
+    box-shadow:0 6px 18px -8px rgba(0,0,0,.6);
+  }
+  .masthead-inner{
+    max-width:var(--leaf-max); margin:0 auto;
+    display:flex; align-items:center; gap:18px;
+    padding:12px clamp(14px,4vw,28px);
+    flex-wrap:wrap;
+  }
+  .masthead .mh-title{
+    font-family:var(--display); font-style:italic; color:var(--gilt);
+    font-size:22px; font-weight:500; margin-right:auto; line-height:1;
+  }
+  .masthead .mh-title small{
+    display:block; font-style:normal; font-family:var(--label);
+    font-size:9.5px; letter-spacing:.3em; color:#c9a877; margin-top:4px;
+  }
+  nav.tabs{display:flex; gap:4px; flex-wrap:wrap}
+  nav.tabs button{
+    font-family:var(--label); font-size:11px; letter-spacing:.12em;
+    text-transform:uppercase; font-weight:500;
+    color:#d9bf8e; background:transparent; border:1px solid transparent;
+    padding:7px 11px; border-radius:3px; cursor:pointer;
+    transition:color .2s, background .2s, border-color .2s;
+  }
+  nav.tabs button:hover{color:#f2e2c0; background:rgba(168,132,44,.12)}
+  nav.tabs button.active{
+    color:var(--maroon); background:var(--gilt); border-color:var(--gilt);
+  }
+  nav.tabs button:focus-visible{outline:2px solid #ecd9b4; outline-offset:2px}
+
+  main{
+    max-width:var(--leaf-max); margin:0 auto; padding:0 clamp(10px,3vw,22px) 80px;
+  }
+
+  /* paper sheet shared look */
+  .sheet{
+    position:relative;
+    background:
+      linear-gradient(var(--paper), var(--paper));
+    border-radius:2px;
+    box-shadow:0 30px 60px -30px var(--shadow), 0 2px 0 var(--paper-edge);
+    margin:34px 0;
+    overflow:hidden;
+  }
+  .sheet::before{ /* paper grain + vignette */
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.25), transparent 60%),
+      radial-gradient(140% 120% at 100% 100%, rgba(80,50,24,.16), transparent 55%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/></svg>");
+  }
+  .sheet > *{position:relative; z-index:1}
+  .sheet .pad{padding:clamp(26px,5vw,60px)}
+
+  .eyebrow{
+    font-family:var(--label); font-size:10.5px; letter-spacing:.34em;
+    text-transform:uppercase; color:var(--oxblood); font-weight:600;
+    margin:0 0 14px;
+  }
+  h2.section-h{
+    font-family:var(--display); font-weight:500; color:var(--ink);
+    font-size:clamp(30px,5.5vw,46px); line-height:1.05; margin:0 0 8px;
+    letter-spacing:.01em;
+  }
+  .section-lede{
+    font-size:clamp(16px,2.2vw,18.5px); color:var(--ink-soft);
+    max-width:62ch; margin:10px 0 0;
+  }
+  p{margin:0 0 16px}
+  .panel{display:none}
+  .panel.active{display:block; animation:fadein .6s ease}
+  @keyframes fadein{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+  /* ===================== ENTRIES (LEAVES) ===================== */
+  .leaf-stage{padding:clamp(22px,4vw,46px) clamp(20px,5vw,64px)}
+  .leaf-rules{
+    background-image:repeating-linear-gradient(transparent 0 37px, var(--rule) 37px 38px);
+    background-position:0 6px;
+  }
+  .leaf-head{
+    display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+    border-bottom:1.5px solid var(--rule); padding-bottom:12px; margin-bottom:8px;
+  }
+  .leaf-date{
+    font-family:var(--hand); color:var(--oxblood); font-size:30px; line-height:1;
+  }
+  .leaf-no{
+    font-family:var(--label); font-size:10px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--pencil); margin-left:auto;
+  }
+  .leaf-theme{
+    font-family:var(--display); font-style:italic; font-size:clamp(22px,4vw,30px);
+    color:var(--ink); width:100%; margin-top:6px; font-weight:500;
+  }
+  .leaf-grid{display:grid; grid-template-columns:1.55fr .95fr; gap:clamp(20px,4vw,44px); margin-top:18px}
+  .leaf-body{font-size:17px; color:var(--ink); line-height:1.78}
+  .leaf-body .curator{color:var(--ink-soft)}
+
+  /* her words */
+  .herhand{
+    font-family:var(--hand); color:var(--oxblood); line-height:1.3;
+    font-size:clamp(24px,3.4vw,30px); margin:6px 0 6px;
+    padding-left:18px; border-left:3px solid rgba(110,42,42,.35);
+  }
+  .herhand .attrib{
+    display:block; font-family:var(--label); font-size:10.5px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--pencil); margin-top:8px; line-height:1.4;
+  }
+
+  /* annotation trigger */
+  .mark{
+    cursor:pointer; color:var(--ink); position:relative;
+    background:linear-gradient(transparent 62%, rgba(108,106,96,.28) 0);
+    border-bottom:1px dashed rgba(108,106,96,.7);
+    transition:background .2s;
+  }
+  .mark:hover,.mark[aria-expanded="true"]{background:linear-gradient(transparent 60%, rgba(142,46,51,.22) 0)}
+  .mark::after{
+    content:"✎"; font-size:11px; color:var(--pencil); vertical-align:super;
+    margin-left:2px; opacity:.8;
+  }
+  .mark:focus-visible{outline:2px solid var(--oxblood); outline-offset:2px; border-radius:2px}
+
+  /* margin note (study layer) */
+  .margin{
+    position:relative;
+    border-left:2px solid rgba(108,106,96,.45);
+    padding:2px 0 2px 18px;
+    align-self:start;
+  }
+  .note{
+    display:none;
+    font-family:var(--body);
+    background:linear-gradient(180deg, #efe6d2, #e6d8ba);
+    border:1px solid rgba(108,106,96,.4);
+    border-radius:3px;
+    box-shadow:2px 4px 12px -6px rgba(40,24,12,.4);
+    padding:15px 17px; margin:0 0 16px;
+    transform:rotate(-.5deg);
+  }
+  .note.open{display:block; animation:notein .45s ease}
+  @keyframes notein{from{opacity:0; transform:translateX(14px) rotate(-.5deg)} to{opacity:1; transform:rotate(-.5deg)}}
+  .note .note-k{
+    font-family:var(--label); font-size:9.5px; letter-spacing:.26em; text-transform:uppercase;
+    color:var(--oxblood); font-weight:600; display:block; margin-bottom:6px;
+  }
+  .note p{font-size:14.5px; line-height:1.62; color:var(--ink-soft); margin:0}
+  .note p + p{margin-top:9px}
+  .margin .hint{
+    font-family:var(--hand); color:var(--pencil); font-size:19px; line-height:1.25;
+  }
+
+  .leaf-nav{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    margin-top:30px; padding-top:18px; border-top:1.5px solid var(--rule);
+  }
+  .leaf-nav button{
+    font-family:var(--label); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    font-weight:600; color:var(--paper); background:var(--oxblood);
+    border:none; border-radius:3px; padding:11px 18px; cursor:pointer;
+    transition:transform .2s, background .2s, opacity .2s;
+  }
+  .leaf-nav button:hover:not(:disabled){background:#822f2f; transform:translateY(-1px)}
+  .leaf-nav button:disabled{opacity:.32; cursor:default}
+  .leaf-nav button:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+  .leaf-count{font-family:var(--hand); color:var(--ink-soft); font-size:24px}
+  .leaf{display:none}
+  .leaf.active{display:block; animation:pageturn .6s ease}
+  @keyframes pageturn{
+    from{opacity:0; transform:perspective(1400px) rotateY(7deg) translateX(20px)}
+    to{opacity:1; transform:none}
+  }
+
+  /* ===================== STUDY CARDS ===================== */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:18px; margin-top:26px}
+  .card{
+    background:linear-gradient(180deg,#efe6d2,#e3d4b3);
+    border:1px solid var(--paper-edge); border-radius:4px;
+    padding:22px 22px 24px; position:relative;
+    box-shadow:0 18px 30px -22px var(--shadow);
+  }
+  .card .k{
+    font-family:var(--label); font-size:9.5px; letter-spacing:.26em; text-transform:uppercase;
+    color:var(--oxblood); font-weight:600;
+  }
+  .card h3{
+    font-family:var(--display); font-weight:500; font-size:23px; color:var(--ink);
+    margin:8px 0 10px; line-height:1.12;
+  }
+  .card p{font-size:14.5px; color:var(--ink-soft); line-height:1.62; margin:0}
+  .card .seam{
+    font-family:var(--hand); color:var(--oxblood); font-size:19px; line-height:1.25;
+    margin-top:14px; padding-top:12px; border-top:1px dashed rgba(108,106,96,.5);
+  }
+
+  /* ===================== TIMELINE ===================== */
+  .tl{margin-top:30px}
+  .tl-track{display:flex; gap:0; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin}
+  .tl-track::-webkit-scrollbar{height:7px}
+  .tl-track::-webkit-scrollbar-thumb{background:rgba(108,106,96,.5); border-radius:4px}
+  .tl-node{
+    flex:0 0 auto; min-width:118px; text-align:center; position:relative; padding-top:26px; cursor:pointer;
+  }
+  .tl-node::before{
+    content:""; position:absolute; top:9px; left:0; right:0; height:2px;
+    background:rgba(108,106,96,.4);
+  }
+  .tl-node:first-child::before{left:50%}
+  .tl-node:last-child::before{right:50%}
+  .tl-dot{
+    position:absolute; top:3px; left:50%; transform:translateX(-50%);
+    width:14px; height:14px; border-radius:50%; background:var(--paper);
+    border:3px solid var(--oxblood); transition:transform .2s, background .2s;
+  }
+  .tl-node:hover .tl-dot,.tl-node.sel .tl-dot{background:var(--oxblood); transform:translateX(-50%) scale(1.2)}
+  .tl-yr{font-family:var(--display); font-style:italic; font-size:20px; color:var(--ink)}
+  .tl-mini{font-family:var(--label); font-size:10px; letter-spacing:.08em; color:var(--pencil); text-transform:uppercase}
+  .tl-detail{
+    margin-top:20px; background:linear-gradient(180deg,#efe6d2,#e3d4b3);
+    border:1px solid var(--paper-edge); border-left:4px solid var(--oxblood);
+    border-radius:3px; padding:18px 22px; min-height:84px;
+  }
+  .tl-detail .d-yr{font-family:var(--display); font-style:italic; color:var(--oxblood); font-size:22px; margin:0 0 6px}
+  .tl-detail p{margin:0; font-size:15px; color:var(--ink-soft)}
+
+  /* ===================== REFLECTION ===================== */
+  .reflect{display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:24px; align-items:start}
+  .reflect textarea{
+    width:100%; min-height:140px; resize:vertical;
+    font-family:var(--hand); font-size:22px; color:var(--ink); line-height:1.35;
+    background:
+      repeating-linear-gradient(transparent 0 33px, var(--rule) 33px 34px);
+    border:1px solid var(--paper-edge); border-radius:3px; padding:10px 14px;
+  }
+  .reflect textarea:focus{outline:2px solid var(--oxblood); outline-offset:2px}
+  .reflect .prompt{font-family:var(--display); font-style:italic; font-size:21px; color:var(--ink); margin-bottom:6px}
+  .pin-btn{
+    margin-top:12px; font-family:var(--label); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    font-weight:600; color:var(--paper); background:var(--oxblood); border:none; border-radius:3px;
+    padding:11px 18px; cursor:pointer; transition:transform .2s, background .2s;
+  }
+  .pin-btn:hover{background:#822f2f; transform:translateY(-1px)}
+  .pin-btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+  .pinned{display:flex; flex-direction:column; gap:12px}
+  .pinned .empty{font-family:var(--body); font-style:italic; color:var(--pencil); font-size:15px}
+  .pin-card{
+    background:linear-gradient(180deg,#fbf3df,#f0e3c2);
+    border:1px solid var(--paper-edge); border-radius:3px; padding:14px 16px;
+    box-shadow:2px 4px 12px -6px rgba(40,24,12,.4);
+    font-family:var(--hand); color:var(--ink); font-size:21px; line-height:1.3;
+    position:relative; transform:rotate(-.6deg);
+  }
+  .pin-card:nth-child(even){transform:rotate(.7deg)}
+  .pin-card::before{
+    content:""; position:absolute; top:-7px; left:50%; transform:translateX(-50%);
+    width:13px; height:13px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #c0464c, #7a2126);
+    box-shadow:0 2px 3px rgba(0,0,0,.4);
+  }
+
+  /* ===================== MEMORIAL ===================== */
+  .memorial{
+    background:radial-gradient(120% 100% at 50% 0%, #401a22, var(--maroon));
+    border-radius:3px; text-align:center; padding:clamp(40px,7vw,72px) 22px;
+    color:#ecd9b4; margin:40px 0 10px; box-shadow:0 30px 60px -30px rgba(0,0,0,.7);
+    border:1px solid rgba(168,132,44,.25);
+  }
+  .memorial .m-name{font-family:var(--display); font-style:italic; font-size:clamp(34px,7vw,58px); color:var(--gilt); margin:18px 0 4px}
+  .memorial .m-dates{font-family:var(--label); letter-spacing:.3em; font-size:12px; color:#caa86a; text-transform:uppercase}
+  .memorial .m-words{
+    font-family:var(--hand); color:#f0dcb2; font-size:clamp(26px,4.5vw,38px); line-height:1.3;
+    max-width:24ch; margin:30px auto 8px;
+  }
+  .memorial .m-attr{font-family:var(--body); font-style:italic; color:#c9a877; font-size:14px}
+  .candle{display:inline-flex; flex-direction:column; align-items:center; margin-top:10px}
+  .candle-btn{
+    background:none; border:none; cursor:pointer; padding:6px;
+  }
+  .candle-btn:focus-visible{outline:2px solid var(--gilt); outline-offset:3px; border-radius:4px}
+  .flame{
+    width:16px; height:24px; margin:0 auto 2px;
+    background:radial-gradient(circle at 50% 70%, #fff2b0, #ffb347 50%, #e8742a 78%, transparent 80%);
+    border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    opacity:0; transform:scale(.4); transition:opacity .4s ease, transform .4s ease;
+    filter:drop-shadow(0 0 10px rgba(255,170,60,.8));
+  }
+  .flame.lit{opacity:1; transform:scale(1); animation:flicker 1.6s ease-in-out infinite}
+  @keyframes flicker{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.07) translateY(-1px)}}
+  .wax{width:14px; height:40px; background:linear-gradient(180deg,#e9dcc0,#cbb88f); border-radius:3px; margin:0 auto}
+  .candle .c-label{font-family:var(--label); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:#caa86a; margin-top:10px}
+
+  /* ===================== SOURCES / FOOT ===================== */
+  .src-list{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:12px}
+  .src-list li{font-size:14.5px; color:var(--ink-soft); padding-left:18px; position:relative; line-height:1.55}
+  .src-list li::before{content:"§"; position:absolute; left:0; color:var(--oxblood)}
+  .src-list a{color:var(--oxblood); text-decoration:underline; text-underline-offset:2px}
+  .disclaimer{
+    font-size:13.5px; color:var(--pencil); font-style:italic; line-height:1.6;
+    border-top:1px solid var(--rule); padding-top:16px; margin-top:24px;
+  }
+  footer.colophon{
+    text-align:center; color:#c9a877; font-family:var(--body); font-style:italic;
+    font-size:13.5px; padding:30px 18px 50px; line-height:1.6;
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width:760px){
+    .leaf-grid{grid-template-columns:1fr; gap:18px}
+    .margin{border-left:none; padding-left:0}
+    .reflect{grid-template-columns:1fr}
+    .leaf-stage{padding:22px 20px 26px}
+    nav.tabs{order:3; width:100%}
+    .masthead .mh-title{font-size:19px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================= COVER ========================= -->
+<div id="cover">
+  <div class="book" role="dialog" aria-label="Closed diary cover">
+    <span class="ribbon-cover" aria-hidden="true"></span>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="crest">Budapest · 1944</div>
+    <div class="title">
+      <div class="naplo">Napló</div>
+      <div class="sub">The Diary of Judit Ornstein</div>
+      <div class="place">A young life, in her own hand</div>
+    </div>
+    <button class="open-btn" id="openBtn">Open the diary</button>
+    <div class="cover-foot">She was eighteen.<br>What she wrote outlived the war that killed her.</div>
+  </div>
+</div>
+
+<!-- ========================= SHELL ========================= -->
+<div id="shell" aria-hidden="true">
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="mh-title">Napló<small>Judit Ornstein · Budapest 1944</small></div>
+      <nav class="tabs" aria-label="Sections">
+        <button data-tab="entries" class="active">The Pages</button>
+        <button data-tab="self">The Self She Built</button>
+        <button data-tab="war">Young People at War</button>
+        <button data-tab="diary">Why a Diary</button>
+        <button data-tab="story">Her Story</button>
+        <button data-tab="sources">Sources</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= PANEL: ENTRIES ================= -->
+    <section class="panel active" id="entries" role="tabpanel" aria-label="The Pages">
+      <div class="sheet">
+        <div class="pad" style="padding-bottom:0">
+          <p class="eyebrow">Read the pages</p>
+          <h2 class="section-h">Turn the leaves of her year</h2>
+          <p class="section-lede">Only fragments of Judit's diary have been published, in translation. Each leaf below holds what is documented: her recorded preoccupations, and — set in her own coloured hand — the lines that genuinely survive. The pencil marks (<span style="color:var(--oxblood)">✎</span>) open a study note in the margin: a way of reading the diary for what it tells us about a mind growing up under siege.</p>
+        </div>
+
+        <div class="leaf-stage leaf-rules">
+
+          <!-- LEAF 1 -->
+          <article class="leaf active" data-leaf="1">
+            <div class="leaf-head">
+              <span class="leaf-date">1944</span>
+              <span class="leaf-no">Leaf one</span>
+              <span class="leaf-theme">Homesick for the countryside</span>
+            </div>
+            <div class="leaf-grid">
+              <div class="leaf-body">
+                <p class="curator">Through the spring and summer of 1944, with the German occupation closing over Budapest, Judit's diary returns again and again to the family she has been separated from in the Hungarian countryside. She writes of <span class="mark" data-note="n1a" tabindex="0" role="button" aria-expanded="false">longing to be back among them</span>, of the ordinary house that has become unreachable.</p>
+                <p class="curator">Around that ache she keeps writing the small things too: who said what, the weather of a teenage week, the feeling of a day. The danger does not erase the girl; it runs <span class="mark" data-note="n1b" tabindex="0" role="button" aria-expanded="false">alongside the everyday</span>.</p>
+              </div>
+              <aside class="margin">
+                <p class="hint">↩ tap a marked phrase</p>
+                <div class="note" id="n1a">
+                  <span class="note-k">Attachment under threat</span>
+                  <p>Separation reactivates a child's deepest attachment needs. With the family physically out of reach, the diary becomes a <em>holding place</em> — a way to keep them close by writing them down. Naming a loss is how an adolescent begins to bear it.</p>
+                </div>
+                <div class="note" id="n1b">
+                  <span class="note-k">The everyday as resistance</span>
+                  <p>That she still records gossip and weather is not triviality. Continuing to live an ordinary inner life, on the page, is one way a young person refuses to let catastrophe become her only identity.</p>
+                </div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- LEAF 2 -->
+          <article class="leaf" data-leaf="2">
+            <div class="leaf-head">
+              <span class="leaf-date">1944</span>
+              <span class="leaf-no">Leaf two</span>
+              <span class="leaf-theme">Friends, and rivalries</span>
+            </div>
+            <div class="leaf-grid">
+              <div class="leaf-body">
+                <p class="curator">The diary is crowded with other young people: friendships, slights, alliances, the <span class="mark" data-note="n2a" tabindex="0" role="button" aria-expanded="false">rivalries that feel enormous</span> at sixteen and seventeen even as a war narrows around them. Reviewers of the diary describe a lively, literary, sharply observant voice.</p>
+                <p class="curator">She is, in other words, recognisably a teenager — measuring herself against her peers, testing where she stands, <span class="mark" data-note="n2b" tabindex="0" role="button" aria-expanded="false">working out who she is by who she is near</span>.</p>
+              </div>
+              <aside class="margin">
+                <p class="hint">↩ tap a marked phrase</p>
+                <div class="note" id="n2a">
+                  <span class="note-k">Peers as the mirror</span>
+                  <p>In adolescence the centre of gravity shifts from family to friends. Rivalry and intimacy with peers is the workshop where a separate self gets forged — which is exactly why those conflicts feel so total.</p>
+                </div>
+                <div class="note" id="n2b">
+                  <span class="note-k">Identity by comparison</span>
+                  <p>"Who am I?" is first answered as "who am I, next to them?" The diary lets her run that comparison privately, without the cost of saying it aloud — a rehearsal space for selfhood.</p>
+                </div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- LEAF 3 -->
+          <article class="leaf" data-leaf="3">
+            <div class="leaf-head">
+              <span class="leaf-date">1944</span>
+              <span class="leaf-no">Leaf three</span>
+              <span class="leaf-theme">A first, unanswered love</span>
+            </div>
+            <div class="leaf-grid">
+              <div class="leaf-body">
+                <p class="curator">She writes about boys, and about one in particular: a young man later identified as Ephraim Gross, a Hungarian Jew who survived the war, settled in Israel, and lived into his nineties. Her feeling for him was <span class="mark" data-note="n3a" tabindex="0" role="button" aria-expanded="false">unrequited</span> — a private devotion the diary carried for her.</p>
+                <p class="curator">To him, at the last, she addressed the lines that close her surviving pages:</p>
+                <div class="herhand">“Live happily. We (and I) think of you with love.”
+                  <span class="attrib">Judit's final written words, addressed to Ephraim · trans. via Haaretz, 2020</span>
+                </div>
+                <p class="curator" style="margin-top:14px">By the time the diary reached him, decades on, she was long <span class="mark" data-note="n3b" tabindex="0" role="button" aria-expanded="false">gone</span>.</p>
+              </div>
+              <aside class="margin">
+                <p class="hint">↩ tap a marked phrase</p>
+                <div class="note" id="n3a">
+                  <span class="note-k">Rehearsing intimacy</span>
+                  <p>First love is rarely about the other person alone. It is an adolescent rehearsal of how to want, to risk, to imagine a future with someone. The diary is the safe theatre where that can be tried before it is real.</p>
+                </div>
+                <div class="note" id="n3b">
+                  <span class="note-k">A letter that outran her</span>
+                  <p>Writing "to" someone she could not speak to turns the diary into correspondence with the future. Her words reached their addressee — just far too late for her to know it. The page kept a promise her life could not.</p>
+                </div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- LEAF 4 -->
+          <article class="leaf" data-leaf="4">
+            <div class="leaf-head">
+              <span class="leaf-date">1944</span>
+              <span class="leaf-no">Leaf four</span>
+              <span class="leaf-theme">A country she had never seen</span>
+            </div>
+            <div class="leaf-grid">
+              <div class="leaf-body">
+                <p class="curator">Judit's pages turn toward Zionism and socialism. She imagines escape as a small, vivid scene — herself and a friend <span class="mark" data-note="n4a" tabindex="0" role="button" aria-expanded="false">rowing a boat</span> toward British Mandate Palestine — and writes a poem to a homeland she has only pictured:</p>
+                <div class="herhand">“Palestine is my home. Tel-Aviv is my city, though I have never seen your blue, free sky.”
+                  <span class="attrib">From a poem in the diary · trans. via European Jewish Congress / Haaretz, 2019</span>
+                </div>
+                <p class="curator" style="margin-top:14px">A free sky she had never stood beneath becomes, on the page, <span class="mark" data-note="n4b" tabindex="0" role="button" aria-expanded="false">already hers</span>.</p>
+              </div>
+              <aside class="margin">
+                <p class="hint">↩ tap a marked phrase</p>
+                <div class="note" id="n4a">
+                  <span class="note-k">Possible selves</span>
+                  <p>Adolescence is when we first author "possible selves" — detailed imagined futures we steer toward. Under occupation, with the real future foreclosed, Judit builds one anyway. The boat is small enough to believe in.</p>
+                </div>
+                <div class="note" id="n4b">
+                  <span class="note-k">Ideology as identity</span>
+                  <p>Taking on a cause — here Zionism and socialism — is a classic move of late adolescence: borrowing a larger story to answer "what do I stand for?" It gives a self-in-progress something solid to be loyal to.</p>
+                </div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- LEAF 5 -->
+          <article class="leaf" data-leaf="5">
+            <div class="leaf-head">
+              <span class="leaf-date">1944</span>
+              <span class="leaf-no">Leaf five</span>
+              <span class="leaf-theme">What makes a human being</span>
+            </div>
+            <div class="leaf-grid">
+              <div class="leaf-body">
+                <p class="curator">Amid the diary's private weather, a moral judgement breaks through. Confronting the logic of her persecutors, Judit sets down a definition of her own: that <span class="mark" data-note="n5a" tabindex="0" role="button" aria-expanded="false">anyone who denies others the very possibility of life so that he can live a little better</span> has, by that act, forfeited the name of <em>human being</em>.</p>
+                <p class="curator">It is the diary's most adult sentence — a girl drawing an ethical line through the centre of the century, and <span class="mark" data-note="n5b" tabindex="0" role="button" aria-expanded="false">placing herself on the right side of it</span>.</p>
+              </div>
+              <aside class="margin">
+                <p class="hint">↩ tap a marked phrase</p>
+                <div class="note" id="n5a">
+                  <span class="note-k">Moral reasoning crystallising</span>
+                  <p>Late adolescence is when moral thinking can leap from rules to principles. Judit doesn't just say the Nazis are bad; she reasons out <em>why</em>, from a principle about shared human worth. The diary is where that thought gets built.</p>
+                </div>
+                <div class="note" id="n5b">
+                  <span class="note-k">Bearing witness</span>
+                  <p>To write down what is being done — and to name it as wrong — is itself an act. The diarist becomes a witness, insisting on a record. Her judgement survives precisely because she committed it to the page.</p>
+                </div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- LEAF 6 -->
+          <article class="leaf" data-leaf="6">
+            <div class="leaf-head">
+              <span class="leaf-date">Sept 1944</span>
+              <span class="leaf-no">Leaf six</span>
+              <span class="leaf-theme">The page that survived her</span>
+            </div>
+            <div class="leaf-grid">
+              <div class="leaf-body">
+                <p class="curator">In September 1944, just past her eighteenth birthday, Judit was killed in an Allied air raid on Budapest. Her father, in a forced-labour battalion far away, recorded the bombings in his own pocket-diary — <span class="mark" data-note="n6a" tabindex="0" role="button" aria-expanded="false">never knowing</span> his only daughter was among the dead.</p>
+                <p class="curator">The notebook, somehow, was not. It travelled — no one is sure how — into an Israeli archive, was translated into Hebrew, and in 2019 was traced back to her surviving family in America: relatives who had <span class="mark" data-note="n6b" tabindex="0" role="button" aria-expanded="false">never known the girl who wrote it</span>, meeting her at last through her own sentences.</p>
+              </div>
+              <aside class="margin">
+                <p class="hint">↩ tap a marked phrase</p>
+                <div class="note" id="n6a">
+                  <span class="note-k">Two diaries, never met</span>
+                  <p>Father and daughter were each keeping a record in 1944 — his of distances and rations on a forced march, hers of friendships and a free sky. They never read each other's. Both pages outlasted the people who feared for one another.</p>
+                </div>
+                <div class="note" id="n6b">
+                  <span class="note-k">The diary as time-travel</span>
+                  <p>A diary is the rare object that can introduce you to someone after they are gone. For the Ornstein family, the notebook didn't just preserve facts about Judit — it preserved her <em>voice</em>, the one part of a person a list of dates can't hold.</p>
+                </div>
+              </aside>
+            </div>
+          </article>
+
+          <div class="leaf-nav">
+            <button id="prevLeaf" disabled>‹ Previous page</button>
+            <span class="leaf-count" id="leafCount">1 / 6</span>
+            <button id="nextLeaf">Next page ›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PANEL: SELF ================= -->
+    <section class="panel" id="self" role="tabpanel" aria-label="The Self She Built">
+      <div class="sheet"><div class="pad">
+        <p class="eyebrow">Reading the diary as development</p>
+        <h2 class="section-h">The self she built on the page</h2>
+        <p class="section-lede">A teenager's diary is not just a record of events. It is a place where a still-forming person <em>practises being someone</em>. Here is what Judit's pages let us watch a young mind do — the work of adolescence, carried out in ink.</p>
+
+        <div class="cards">
+          <div class="card">
+            <span class="k">Identity vs. confusion</span>
+            <h3>Trying on a self</h3>
+            <p>Erik Erikson called adolescence the search for identity against confusion. The diary is the laboratory: you write a version of yourself, read it back, revise. Judit is by turns homesick child, sharp friend, devoted lover, political idealist, moral witness — all true, all being tested.</p>
+            <div class="seam">a self is drafted, not found</div>
+          </div>
+          <div class="card">
+            <span class="k">The imagined reader</span>
+            <h3>Who she wrote to</h3>
+            <p>Adolescents write as if watched by an "imagined audience." A diary makes that audience kind and patient — a confidant who never interrupts. Judit even addresses real people she couldn't speak to. The page listens the way she needed someone to.</p>
+            <div class="seam">dear someone, dear no one, dear future</div>
+          </div>
+          <div class="card">
+            <span class="k">Possible selves</span>
+            <h3>A future, drawn small</h3>
+            <p>To grow up is to imagine who you might become. With her real future being stolen, Judit keeps authoring one anyway — a boat to Palestine, a blue free sky, a city she names as hers. Hope, here, is an act of writing.</p>
+            <div class="seam">a sky she never stood beneath</div>
+          </div>
+          <div class="card">
+            <span class="k">Principles, not just rules</span>
+            <h3>Becoming a moral thinker</h3>
+            <p>Her line about what makes a "human being" is principled reasoning, not borrowed slogan. The diary is where a young person works out not only who she is, but what she <em>refuses</em> — and writing it down makes it hold.</p>
+            <div class="seam">she drew the line herself</div>
+          </div>
+          <div class="card">
+            <span class="k">Continuity of self</span>
+            <h3>Keeping a life ordinary</h3>
+            <p>Recording gossip and weather inside a catastrophe protects an ordinary inner life. Insisting "I am still a person with a Tuesday" is, for a young diarist, a quiet refusal to be reduced to her danger.</p>
+            <div class="seam">the everyday, defended in ink</div>
+          </div>
+          <div class="card">
+            <span class="k">Witness</span>
+            <h3>I was here, and I saw</h3>
+            <p>A diary turns a private girl into a witness for a public century. Without intending to, Judit kept evidence — of a feeling, a friendship, a wrong. The most personal writing becomes, in time, history.</p>
+            <div class="seam">the smallest archive there is</div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ================= PANEL: WAR ================= -->
+    <section class="panel" id="war" role="tabpanel" aria-label="Young People at War">
+      <div class="sheet"><div class="pad">
+        <p class="eyebrow">Context</p>
+        <h2 class="section-h">Young people at war</h2>
+        <p class="section-lede">Judit was one of countless young people whose adolescence was overtaken by the Holocaust and the Second World War. To read her diary well is to hold two things at once: the historical horror, and the stubbornly ordinary teenager living inside it.</p>
+
+        <p style="margin-top:22px; font-size:16.5px; max-width:64ch">By 1944 Hungary's Jews were among the last large communities still alive in Nazi-occupied Europe — and then, within months, among the most rapidly destroyed. Budapest was under relentless Allied and Soviet bombing through that summer; Judit's father was conscripted into a Hungarian forced-labour battalion and marched westward, ending near Mauthausen. It was an Allied bomb, not a camp, that killed Judit — one of the war's bitter ironies, that the same bombs aimed at her persecutors fell on her.</p>
+
+        <div class="cards">
+          <div class="card">
+            <span class="k">The famous comparison</span>
+            <h3>"The Anne Frank of Budapest"</h3>
+            <p>The press reached for Anne Frank to explain Judit, and the parallels are real: a literary Jewish teenager, a diary, a life cut off at the same age. But the label is ours, not hers. Anne wrote in hiding; Judit wrote in the open city. Each diary deserves to be read as itself, not only as an echo.</p>
+          </div>
+          <div class="card">
+            <span class="k">Why the young wrote</span>
+            <h3>Diaries of the catastrophe</h3>
+            <p>Across ghettos, attics, and occupied cities, young people kept diaries in extraordinary numbers. Writing gave them what the world had taken: a measure of control, a confidant, a claim on a future, and proof — to themselves first — that they existed and mattered.</p>
+          </div>
+          <div class="card">
+            <span class="k">Adolescence, intensified</span>
+            <h3>Growing up faster</h3>
+            <p>War compresses development. The ordinary adolescent tasks — separating from family, finding friends, first love, choosing values — all still had to happen, but under terror and against the clock. Judit's diary shows a girl doing all of it at once.</p>
+          </div>
+          <div class="card">
+            <span class="k">What we owe them</span>
+            <h3>Reading as remembrance</h3>
+            <p>These were not symbols; they were specific people with crushes and rivalries and opinions. The most faithful way to remember Judit is to let her be a whole teenager — funny, vain, idealistic, frightened, alive — and not only a victim.</p>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ================= PANEL: DIARY ================= -->
+    <section class="panel" id="diary" role="tabpanel" aria-label="Why a Diary">
+      <div class="sheet"><div class="pad">
+        <p class="eyebrow">On the form itself</p>
+        <h2 class="section-h">What a diary is for</h2>
+        <p class="section-lede">Why does a frightened, busy, hopeful young person sit down to write to a notebook? Across centuries the diary has done a handful of quiet jobs for the young especially. Judit's does all of them.</p>
+
+        <div class="cards">
+          <div class="card"><span class="k">Function one</span><h3>A confidant</h3>
+            <p>The diary is the friend who is always free, never bored, never gossips. For an adolescent learning to be honest, that perfect listener makes it safe to say the unsayable — the crush, the jealousy, the fear — and hear how it sounds.</p></div>
+          <div class="card"><span class="k">Function two</span><h3>A workshop for the self</h3>
+            <p>Writing "I" forces a person to decide what the "I" is. The page is where contradictory selves get tried on and edited. You don't discover who you are in a diary so much as <em>assemble</em> it, line by line.</p></div>
+          <div class="card"><span class="k">Function three</span><h3>A way to hold time</h3>
+            <p>Dating an entry says: this happened, I was here. A diary lets a young person keep yesterday from vanishing and reach toward a tomorrow — anchoring a self that otherwise feels in constant flux.</p></div>
+          <div class="card"><span class="k">Function four</span><h3>A claim to matter</h3>
+            <p>To write your life down is to insist it is worth recording. For someone the world is trying to erase, that insistence becomes quietly defiant: <em>my ordinary thoughts deserve to exist.</em></p></div>
+          <div class="card"><span class="k">Function five</span><h3>A message in a bottle</h3>
+            <p>Diaries are written to no one and to everyone. Some part of the writer hopes to be read someday. Judit's notebook is the proof of concept: it found readers she never imagined, in a country she only dreamed of.</p></div>
+          <div class="card"><span class="k">Function six</span><h3>Evidence, by accident</h3>
+            <p>What starts as private feeling ends as historical record. The diarist becomes an archivist of one — and sometimes, as here, the single surviving voice of a person history would otherwise have left blank.</p></div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ================= PANEL: STORY ================= -->
+    <section class="panel" id="story" role="tabpanel" aria-label="Her Story">
+      <div class="sheet"><div class="pad">
+        <p class="eyebrow">A life, and an afterlife</p>
+        <h2 class="section-h">The story of the diary</h2>
+        <p class="section-lede">Tap a point on the timeline to follow how a teenager's notebook became, three quarters of a century later, a voice returned to her family.</p>
+
+        <div class="tl">
+          <div class="tl-track" id="tlTrack" role="list">
+            <div class="tl-node sel" data-i="0" role="listitem" tabindex="0"><span class="tl-dot"></span><div class="tl-yr">c.1926</div><div class="tl-mini">Born</div></div>
+            <div class="tl-node" data-i="1" role="listitem" tabindex="0"><span class="tl-dot"></span><div class="tl-yr">1944</div><div class="tl-mini">She writes</div></div>
+            <div class="tl-node" data-i="2" role="listitem" tabindex="0"><span class="tl-dot"></span><div class="tl-yr">1944</div><div class="tl-mini">Father marched</div></div>
+            <div class="tl-node" data-i="3" role="listitem" tabindex="0"><span class="tl-dot"></span><div class="tl-yr">Sept 1944</div><div class="tl-mini">Killed</div></div>
+            <div class="tl-node" data-i="4" role="listitem" tabindex="0"><span class="tl-dot"></span><div class="tl-yr">post-war</div><div class="tl-mini">To Israel</div></div>
+            <div class="tl-node" data-i="5" role="listitem" tabindex="0"><span class="tl-dot"></span><div class="tl-yr">2019</div><div class="tl-mini">Rediscovered</div></div>
+            <div class="tl-node" data-i="6" role="listitem" tabindex="0"><span class="tl-dot"></span><div class="tl-yr">2020</div><div class="tl-mini">Ephraim</div></div>
+          </div>
+          <div class="tl-detail" id="tlDetail" aria-live="polite"></div>
+        </div>
+      </div></div>
+
+      <!-- Reflection -->
+      <div class="sheet"><div class="pad">
+        <p class="eyebrow">Your margin</p>
+        <h2 class="section-h">Write a note of your own</h2>
+        <p class="section-lede">Judit kept asking the diary's oldest questions: who am I, who do I love, what do I refuse, what will outlast me? Add your answer to one — pinned to the margin like a reader's note. (Your notes live only on this page, and clear when you leave.)</p>
+        <div class="reflect">
+          <div>
+            <div class="prompt" id="promptText">What does a diary let a young person become?</div>
+            <textarea id="reflectInput" aria-label="Write your reflection" placeholder="Write here, in your own hand…"></textarea>
+            <div>
+              <button class="pin-btn" id="pinBtn">Pin to the margin</button>
+              <button class="pin-btn" id="cyclePrompt" style="background:transparent; color:var(--oxblood); border:1px solid var(--oxblood)">New prompt</button>
+            </div>
+          </div>
+          <div class="pinned" id="pinned" aria-live="polite">
+            <div class="empty">Your pinned notes will gather here.</div>
+          </div>
+        </div>
+      </div></div>
+
+      <!-- Memorial -->
+      <div class="memorial">
+        <div class="tl-mini" style="color:#caa86a; letter-spacing:.34em">In memory of</div>
+        <div class="m-name">Judit Ornstein</div>
+        <div class="m-dates">c. 1926 — September 1944 · Budapest</div>
+        <div class="m-words">“Live happily. We (and I) think of you with love.”</div>
+        <div class="m-attr">her last written words</div>
+        <div class="candle">
+          <button class="candle-btn" id="candleBtn" aria-pressed="false" aria-label="Light a candle in her memory">
+            <div class="flame" id="flame"></div>
+            <div class="wax"></div>
+          </button>
+          <div class="c-label" id="candleLabel">Light a candle</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PANEL: SOURCES ================= -->
+    <section class="panel" id="sources" role="tabpanel" aria-label="Sources">
+      <div class="sheet"><div class="pad">
+        <p class="eyebrow">Where this comes from</p>
+        <h2 class="section-h">Sources & a note on honesty</h2>
+        <p class="section-lede">This site is built only on what is documented, and is careful to separate Judit's surviving words from commentary written for this study.</p>
+        <ul class="src-list">
+          <li>Dina Kraft, “‘Anne Frank of Budapest’: Newly Discovered Diary Chronicles a Jewish Girl's Life in Nazi-Occupied Hungary,” <em>Haaretz</em>, 2019.</li>
+          <li>Dina Kraft, “Unrequited Love and Close Calls With Nazis: The Story Behind the ‘Anne Frank of Budapest,’” <em>Haaretz</em>, 2020 — which identifies Ephraim Gross (later Golan) and records Judit's farewell line.</li>
+          <li>European Jewish Congress, summary of the diary's discovery and the Palestine poem, 2019.</li>
+          <li>United States Holocaust Memorial Museum — the Ornstein family collection, including the pocket-diary kept by Judit's father, Lajos Ornstein, on his forced-labour march (1944–45).</li>
+          <li>The diary is held at the Moreshet Archive, part of the Mordechai Anielevich Memorial Holocaust Study and Research Centre, Israel.</li>
+        </ul>
+        <p class="disclaimer">A note on what is hers and what is not: Judit's diary has been published only in fragments and in translation. The lines shown in coloured handwriting — the Palestine poem and her farewell to Ephraim — are her documented words, as rendered in the reporting above. Everything in ordinary type, including the study notes in the margins, is interpretation written for this project; it does not invent diary entries or put words in her mouth. The developmental ideas referenced (identity formation, the imagined audience, possible selves, moral reasoning) are drawn from general adolescent psychology and offered as lenses for reading, not as clinical claims about Judit herself.</p>
+      </div></div>
+    </section>
+
+    <footer class="colophon">
+      Made as a small act of remembrance, so that a girl who wrote to no one<br>could go on being read.
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- open cover ---- */
+  var cover = document.getElementById("cover");
+  var shell = document.getElementById("shell");
+  function openDiary(){
+    cover.classList.add("lifted");
+    shell.classList.add("shown");
+    shell.setAttribute("aria-hidden","false");
+    setTimeout(function(){ if(cover) cover.style.display="none"; }, reduce?0:950);
+    window.scrollTo({top:0});
+  }
+  document.getElementById("openBtn").addEventListener("click", openDiary);
+
+  /* ---- tab nav ---- */
+  var tabBtns = document.querySelectorAll("nav.tabs button");
+  var panels = document.querySelectorAll(".panel");
+  tabBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-tab");
+      tabBtns.forEach(function(b){ b.classList.toggle("active", b===btn); });
+      panels.forEach(function(p){ p.classList.toggle("active", p.id===id); });
+      var top = document.querySelector("main").getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({top:top<0?0:top, behavior: reduce?"auto":"smooth"});
+    });
+  });
+
+  /* ---- annotations ---- */
+  document.querySelectorAll(".mark").forEach(function(m){
+    function toggle(){
+      var id = m.getAttribute("data-note");
+      var note = document.getElementById(id);
+      if(!note) return;
+      var open = note.classList.toggle("open");
+      m.setAttribute("aria-expanded", open ? "true":"false");
+    }
+    m.addEventListener("click", toggle);
+    m.addEventListener("keydown", function(e){
+      if(e.key==="Enter" || e.key===" "){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  /* ---- leaf (page) navigation ---- */
+  var leaves = Array.prototype.slice.call(document.querySelectorAll(".leaf"));
+  var cur = 0;
+  var prevBtn = document.getElementById("prevLeaf");
+  var nextBtn = document.getElementById("nextLeaf");
+  var countEl = document.getElementById("leafCount");
+  function showLeaf(i){
+    cur = Math.max(0, Math.min(leaves.length-1, i));
+    leaves.forEach(function(l,idx){ l.classList.toggle("active", idx===cur); });
+    countEl.textContent = (cur+1)+" / "+leaves.length;
+    prevBtn.disabled = cur===0;
+    nextBtn.disabled = cur===leaves.length-1;
+    /* close any open notes when turning the page */
+    document.querySelectorAll(".note.open").forEach(function(n){ n.classList.remove("open"); });
+    document.querySelectorAll('.mark[aria-expanded="true"]').forEach(function(m){ m.setAttribute("aria-expanded","false"); });
+  }
+  prevBtn.addEventListener("click", function(){ showLeaf(cur-1); });
+  nextBtn.addEventListener("click", function(){ showLeaf(cur+1); });
+
+  /* ---- timeline ---- */
+  var tlData = [
+    {yr:"c. 1926", t:"Judit Ornstein is born into a Jewish family with roots in the Hungarian countryside. She grows into a reader and a writer — the lively, literary girl her diary reveals."},
+    {yr:"1944", t:"Through the year of the German occupation of Hungary, Judit keeps her diary in Budapest: homesickness, friendships and rivalries, an unanswered love, and a poem about a free sky over a Palestine she has never seen."},
+    {yr:"1944", t:"Her father, Lajos Ornstein, is conscripted into a Hungarian forced-labour battalion and marched west toward Mauthausen, keeping his own pocket-diary of distances, food, and air raids — unaware of his daughter's fate."},
+    {yr:"September 1944", t:"Just past her eighteenth birthday, Judit is killed in an Allied bombing of Budapest — among the bitter ironies of the war, struck by bombs aimed at the regime persecuting her."},
+    {yr:"After the war", t:"By a path no one has fully reconstructed, the notebook reaches Israel and the Moreshet Archive, and is eventually translated into Hebrew — surviving the city, the war, and the family's scattering."},
+    {yr:"2019", t:"A persistent researcher traces the diary back to surviving Ornstein relatives in the United States. They meet, for the first time, the voice of a young woman they had barely known existed."},
+    {yr:"2020", t:"Further reporting identifies the diary's lost love as Ephraim Gross (later Golan), a Hungarian survivor on Kibbutz Dalia. He died at 92 on the eve of Holocaust Remembrance Day — having, at last, been reached by her final line."}
+  ];
+  var tlNodes = document.querySelectorAll(".tl-node");
+  var tlDetail = document.getElementById("tlDetail");
+  function showTl(i){
+    tlNodes.forEach(function(n){ n.classList.toggle("sel", +n.getAttribute("data-i")===i); });
+    tlDetail.innerHTML = '<div class="d-yr">'+tlData[i].yr+'</div><p>'+tlData[i].t+'</p>';
+  }
+  tlNodes.forEach(function(n){
+    function sel(){ showTl(+n.getAttribute("data-i")); }
+    n.addEventListener("click", sel);
+    n.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); sel(); }});
+  });
+  showTl(0);
+
+  /* ---- reflection ---- */
+  var prompts = [
+    "What does a diary let a young person become?",
+    "Who is the 'someone' you would write to, if no one could answer?",
+    "What ordinary thing would you defend, in the middle of something terrible?",
+    "What is one thing you would refuse, and write down so it holds?",
+    "What future would you keep drawing, even if it were taken from you?"
+  ];
+  var pIdx = 0;
+  var promptText = document.getElementById("promptText");
+  var input = document.getElementById("reflectInput");
+  var pinned = document.getElementById("pinned");
+  var notes = [];
+  document.getElementById("cyclePrompt").addEventListener("click", function(){
+    pIdx = (pIdx+1)%prompts.length;
+    promptText.textContent = prompts[pIdx];
+    input.focus();
+  });
+  function render(){
+    if(notes.length===0){ pinned.innerHTML = '<div class="empty">Your pinned notes will gather here.</div>'; return; }
+    pinned.innerHTML = "";
+    notes.forEach(function(txt){
+      var d = document.createElement("div");
+      d.className = "pin-card";
+      d.textContent = txt;
+      pinned.appendChild(d);
+    });
+  }
+  document.getElementById("pinBtn").addEventListener("click", function(){
+    var v = input.value.trim();
+    if(!v) { input.focus(); return; }
+    notes.unshift(v);
+    input.value = "";
+    render();
+  });
+
+  /* ---- candle ---- */
+  var candleBtn = document.getElementById("candleBtn");
+  var flame = document.getElementById("flame");
+  var candleLabel = document.getElementById("candleLabel");
+  candleBtn.addEventListener("click", function(){
+    var lit = flame.classList.toggle("lit");
+    candleBtn.setAttribute("aria-pressed", lit?"true":"false");
+    candleLabel.textContent = lit ? "Her memory, kept" : "Light a candle";
+  });
+})();
+</script>
+</body>
+</html>
